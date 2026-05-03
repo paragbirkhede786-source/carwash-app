@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Wash</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+  background: #0a2540;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9');
+  background-size: cover;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.btn {
+  background: #00c853;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/* Sections */
+.section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  border: 1px solid #ddd;
+  margin: 10px;
+  padding: 20px;
+  width: 250px;
+  border-radius: 10px;
+}
+/* Footer */
+footer {
+  background: #0a2540;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+</style>form {
+  max-width: 400px;
+  margin: auto;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+</head>
+
+<body>
+
+<header>
+  <h2>Quick Wash</h2>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Car & Bike Wash at Your Doorstep</h1>
+  <p>Save time. Professional cleaning at home.</p>
+  <button class="btn">Book Now</button>
+</section>
+
+<!-- SERVICES -->
+<section class="section">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Bike Wash</h3>
+      <p>Quick and affordable cleaning</p>
+    </div>
+    <div class="card">
+      <h3>Car Wash</h3>
+      <p>Exterior + interior cleaning</p>
+    </div>
+    <div class="card">
+      <h3>Premium Detail</h3>
+      <p>Deep cleaning & polish</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <h2>Pricing</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Bike</h3>
+      <p>₹99</p>
+    </div>
+    <div class="card">
+      <h3>Car</h3>
+      <p>₹299</p>
+    </div>
+    <div class="card">
+      <h3>Premium</h3>
+      <p>₹599</p>
+    </div>
+  </div>
+</section>
+<!-- BOOKING -->
+<section class="section" id="booking">
+  <h2>Book a Service</h2>
+
+  <form onsubmit="sendBooking(event)">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="phone" placeholder="Phone Number" required>
+    <input type="text" id="address" placeholder="Address" required>
+
+    <select id="vehicle">
+      <option>Bike</option>
+      <option>Car</option>
+    </select>
+
+    <select id="service">
+      <option>Basic Wash</option>
+      <option>Premium Wash</option>
+    </select>
+
+    <input type="date" id="date" required>
+    <input type="time" id="time" required>
+
+    <button class="btn">Confirm Booking</button>
+  </form>
+</section>
+<footer>
+  <p>© 2026 Doorstep Wash | Nagpur</p>
+</footer>
+<script>
+function sendBooking(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let address = document.getElementById("address").value;
+  let vehicle = document.getElementById("vehicle").value;
+  let service = document.getElementById("service").value;
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+
+  let message = `New Booking:
+Name: ${name}
+Phone: ${phone}
+Address: ${address}
+Vehicle: ${vehicle}
+Service: ${service}
+Date: ${date}
+Time: ${time}`;
+
+  let whatsappNumber = "917385156160"; // 👈 PUT YOUR NUMBER
+
+  let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(url, "_blank");
+}
+</script>
+</body>
+</html>
